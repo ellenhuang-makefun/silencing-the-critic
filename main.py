@@ -1,5 +1,4 @@
 import os
-from pathlib import Path
 PARTS = [
     "One star: he took my battery out ",
     "before the steak hit the pan. ",
@@ -8,10 +7,6 @@ PARTS = [
     "was premeditated.",
 ]
 def main():
-    text = "".join(PARTS)
-    target = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    target.mkdir(parents=True, exist_ok=True)
-    (target / "entry.txt").write_text(text, encoding="utf-8")
-    print(text)
+    text = "".join(PARTS); d = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"); os.makedirs(d, exist_ok=True); open(os.path.join(d, "entry.txt"), "w", encoding="utf-8").write(text); print(text)
 if __name__ == "__main__":
     main()
